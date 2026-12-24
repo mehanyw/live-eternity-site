@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://live-eternity.eu/sitemap.xml
+Sitemap: https://live-eternity.com/sitemap.xml
