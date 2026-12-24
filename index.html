@@ -1,400 +1,437 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>Live Eternity</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live Eternity | Watch, pray and reach out in 61 languages</title>
+<meta name="description" content="Watch a short video in your own language, pray out loud and reach out to us. Live Eternity shares the good news of Jesus in 61 languages.">
+<link rel="canonical" href="https://live-eternity.eu/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
+<meta name="theme-color" content="#b5dcef">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Live Eternity">
+<meta property="og:title" content="Live Eternity">
+<meta property="og:description" content="Watch a short video in your own language, pray out loud and reach out to us. Live Eternity shares the good news of Jesus in 61 languages.">
+<meta property="og:url" content="https://live-eternity.eu/">
+<meta property="og:image" content="https://live-eternity.eu/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Live Eternity, with a sun rising in widening rings of light">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:Geologica;src:url(/assets/geologica-latin-ext.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+  @font-face{font-family:Geologica;src:url(/assets/geologica-cyrillic.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:Geologica;src:url(/assets/geologica-greek.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0370-03FF}
+  @font-face{font-family:Geologica;src:url(/assets/geologica-latin.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+  @property --rise{syntax:'<number>';inherits:true;initial-value:1}
+  :root{--ink:#0b2f36;--ground:#0b2f36;--sun:#ffc51f;--sky:#b5dcef;--pale:#eaf6fa;--mist:#a9c9cf;--pad:clamp(1.25rem,5vw,5rem)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font:400 1.125rem/1.6 Geologica,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-wrap:break-word}
+  a{color:inherit}
+  ul,ol{list-style:none}
+  h1,h2{font-weight:700;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+  h2{font-size:clamp(2.5rem,7vw,5.5rem)}
+  :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+  section,footer{padding-inline:max(var(--pad),env(safe-area-inset-left))}
+  section>*{max-width:80rem;margin-inline:auto}
 
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,400,500,600,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+  /* The rings of light. --r is the size of the sun, --x where it stands. */
+  .rings{--a:calc(var(--r)*var(--rise));background:radial-gradient(circle at var(--x,50%) 100%,
+    var(--sun) var(--a),#ffe28a calc(var(--a) + 1px) calc(var(--a)*1.65),
+    #fdf3cf calc(var(--a)*1.65 + 1px) calc(var(--a)*2.4),#e4f3f3 calc(var(--a)*2.4 + 1px) calc(var(--a)*3.25),
+    #cde8f3 calc(var(--a)*3.25 + 1px) calc(var(--a)*4.2),var(--sky) calc(var(--a)*4.2 + 1px))}
+  @keyframes rise{from{--rise:.45}}
 
-    <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
-    <link rel="stylesheet" href="css/animate.css">
+  .hero{--r:clamp(6.5rem,17vw,19rem);--x:72%;min-height:calc(100svh - 17rem);display:flex;flex-direction:column;justify-content:flex-start;padding-block:clamp(2.5rem,10vh,7rem) 2rem;animation:rise 1.8s cubic-bezier(.16,1,.3,1)}
+  .hero>*{width:100%}
+  h1{font-size:clamp(3.75rem,13vw,11rem);line-height:.88;letter-spacing:-.055em}
+  .hero p{font-size:clamp(1.125rem,2vw,1.5rem);line-height:1.45;margin-top:1.75rem}
+  .hero q,.hero cite{display:block;max-width:23em;font-style:normal}
+  .hero cite{font-size:1rem;margin-top:.35rem}
 
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/owl.theme.default.min.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
+  .steps{background:var(--ground);color:#fff;padding-block:2rem 2.25rem}
+  .steps h2{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.1}
+  .steps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:1.5rem}
+  .steps a{display:flex;align-items:center;gap:1.25rem;height:100%;padding:1.25rem 1.5rem;border-radius:1rem;background:var(--sun);color:var(--ink);text-decoration:none;font-size:clamp(1.25rem,2.1vw,1.875rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;transition:background .2s}
+  .steps b{font-size:clamp(4.5rem,8.5vw,7.5rem);line-height:.8;letter-spacing:-.05em;font-weight:800}
+  .steps a:hover{background:#ffe28a}
 
-    <link rel="stylesheet" href="css/aos.css">
+  .step{display:flex;align-items:center;gap:clamp(1rem,3vw,2.75rem)}
+  .step b{font-size:clamp(8rem,23vw,19rem);line-height:.76;letter-spacing:-.06em;font-weight:800}
+  .step small{display:block;margin-bottom:.35em;font-size:clamp(1.375rem,2.6vw,2.25rem);line-height:1;letter-spacing:-.02em;font-weight:700}
+  #step-1 .step b,#step-1 .step small{color:var(--sun)}
+  .next{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:clamp(2.5rem,5vw,4rem);padding:1.25rem 1.5rem;border-radius:1rem;text-decoration:none;font-size:clamp(1.25rem,2.6vw,2rem);font-weight:700;line-height:1.2;letter-spacing:-.02em;background:var(--ink);color:#fff}
+  #step-1 .next{background:var(--sun);color:var(--ink)}
+  .next svg{flex:none;width:1.25em;height:1.25em}
 
-    <link rel="stylesheet" href="css/ionicons.min.css">
+  #step-1{background:var(--ground);color:#fff;padding-block:clamp(3.5rem,8vw,7rem)}
+  section>.lead{margin:2rem auto 0 max(0px,(100% - 80rem)/2);font-size:1.1875rem;max-width:34em;color:#d5e6e9}
+  .player{position:relative;aspect-ratio:16/9;margin-top:2.5rem;border-radius:1rem;overflow:hidden;scroll-margin:1rem;color:var(--ink);container-type:inline-size}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+  .poster{--r:15cqw;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;text-decoration:none;padding:7cqw 6cqw 4cqw}
+  .poster strong{font-size:clamp(1.5rem,6.4cqw,5rem);line-height:1.15;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+  .poster strong:lang(ar),.poster strong:lang(fa),.poster strong:lang(ur),.poster strong:lang(hi),.poster strong:lang(ne),.poster strong:lang(pa),.poster strong:lang(my){letter-spacing:0;line-height:1.4}
+  .poster svg{width:max(3rem,9cqw);height:auto;transition:transform .25s}
+  .poster:hover svg{transform:scale(1.12)}
+  .poster:focus-visible{outline-offset:-8px}
+  .langs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2rem;margin-top:2rem}
+  .langs a{display:grid;grid-template-columns:1fr auto;gap:0 1rem;align-content:center;align-items:baseline;min-height:4.75rem;height:100%;padding:.7rem 0;border-bottom:1px solid #2b5059;text-decoration:none}
+  .langs span{unicode-bidi:isolate}
+  .langs .name{font-size:1.1875rem;font-weight:600;line-height:1.35;text-align:left}
+  .langs .en,.langs .title{font-size:.9375rem;line-height:1.4;color:var(--mist)}
+  .langs .title{grid-column:1/-1;text-align:left}
+  .langs a:hover .name,.langs [aria-current] .name{color:var(--sun)}
+  .langs a:hover,.langs [aria-current]{border-color:var(--sun)}
+  .langs.short li:nth-child(n+13){display:none}
+  .more{display:block;margin:2rem auto 0;min-height:3.25rem;padding:.75rem 1.75rem;font:600 1.0625rem/1.2 inherit;font-family:inherit;color:#fff;background:none;border:2px solid #fff;border-radius:99px;cursor:pointer}
+  .more:hover{background:#fff;color:var(--ink)}
+  [hidden]{display:none}
 
-    <link rel="stylesheet" href="css/bootstrap-datepicker.css">
-    <link rel="stylesheet" href="css/jquery.timepicker.css">
+  #step-2{background:var(--sun);padding-block:clamp(4.5rem,11vw,10rem)}
+  #step-2 blockquote{font-size:clamp(1.625rem,4vw,3.25rem);line-height:1.3;font-weight:500;letter-spacing:-.02em;margin-top:clamp(2rem,4vw,3.5rem)}
+  #step-2 blockquote p+p{margin-top:.6em}
 
+  #step-3{background:var(--sky);padding-block:clamp(4.5rem,10vw,9rem)}
+  #step-3 .lead{color:inherit}
+  .mail{display:block;margin-top:2.5rem;padding:clamp(1.75rem,4vw,3.25rem) 1rem;border-radius:1.25rem;background:var(--ink);color:#fff;text-align:center;text-decoration:none;transition:background .2s}
+  .mail strong{display:block;font-size:clamp(2.25rem,7vw,5rem);line-height:1.05;letter-spacing:-.035em}
+  .mail span{display:block;margin-top:.75rem;font-size:clamp(1rem,2.4vw,1.625rem);color:var(--sun)}
+  .mail:hover{background:#134852}
 
-    <link rel="stylesheet" href="css/flaticon.css">
-    <link rel="stylesheet" href="css/icomoon.css">
-    <link rel="stylesheet" href="css/style.css">
-  </head>
-  <body>
+  #about{padding-block:clamp(4.5rem,9vw,8rem)}
+  .faq{margin-top:clamp(2rem,4vw,3.5rem)}
+  .faq div{display:grid;grid-template-columns:2fr 3fr;gap:.75rem 3rem;padding-block:2rem;border-top:1px solid #c9dade}
+  .faq h3{font-size:1.5rem;line-height:1.25;letter-spacing:-.02em}
+  .faq p{max-width:38em}
 
-	<div id="colorlib-page">
-		<a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle"><i></i></a>
-		<aside id="colorlib-aside" role="complementary">
-			<nav id="colorlib-main-menu" role="navigation">
-				<ul>
-					<li class="colorlib-active"><a href="index.html">Home</a></li>
-                    <li style="padding-left: 20px;"><a href="#step-1">Step 1</a></li>
-                    <li style="padding-left: 20px;"><a href="#step-2">Step 2</a></li>
-                    <li style="padding-left: 20px;"><a href="#step-3">Step 3</a></li>
-					<li><a href="about.html">About</a></li>
-					<li><a href="contact.html">Contact</a></li>
-				</ul>
-			</nav>
+  footer{padding-block:2rem max(2rem,env(safe-area-inset-bottom));background:var(--ground);color:#fff;text-align:center;font-size:1rem}
 
-			<div class="colorlib-footer">
-				<h1 id="colorlib-logo"><a href="index.html">LE</a></h1>
-			</div>
-		</aside>
-		<div id="colorlib-main">
-			<section class="ftco-section ftco-no-pt ftco-no-pb mb-5 ftco-intro">
-				<div class="container-fluid px-3 px-md-0">
-					<div class="row justify-content-end">
-						<div class="col-md-10 mt-3">
-							<h1 class="mb-5">Live Eternity</h1>
-							<div class="row">
-								<div class="col-md-6">
-									<p>“He has made everything beautiful in its time.
-                                        He also has planted eternity in men's hearts {and} minds
-                                        [a divinely implanted sense of a purpose working through
-                                        the ages which nothing under the sun but God alone can
-                                        satisfy], yet so that men cannot find out what God has done
-                                        from the beginning to the end.” - -Ecclesiastes 3:11
-                                        (Amplified Bible)
-                                    </p>
-								</div>
-							</div>
-                            <!-- <button style="background-color: rgba(203, 182, 145, 0.5); color: white;">Get in touch</button> -->
-						</div>
-					</div>
-				</div>
-			</section>
+  @media (max-width:56rem){.langs{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:40rem){
+    .hero{--x:50%;--r:min(32vw,14svh);min-height:calc(100svh - 25rem)}
+    .steps ol,.langs,.faq div{grid-template-columns:1fr}
+    .steps{padding-block:1.5rem}
+    .steps ol{gap:.75rem;margin-top:1rem}
+    .steps a{padding:.9rem 1.25rem;font-size:1.5rem}
+    .steps b{font-size:4.5rem;min-width:.65em}
+    .step h2{font-size:2.25rem}
+    .player{margin-inline:calc(var(--pad)*-1);border-radius:0}
+    .langs.short li:nth-child(n+7){display:none}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://live-eternity.eu/#org",
+   "name": "Live Eternity",
+   "url": "https://live-eternity.eu/",
+   "logo": "https://live-eternity.eu/assets/icon-512.png",
+   "email": "info.liveeternity@gmail.com",
+   "description": "We are people from all around Europe who love God. We come from diverse backgrounds, but are united in the desire to reach out to you.",
+   "sameAs": [
+    "https://www.youtube.com/@eternity9961"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://live-eternity.eu/#site",
+   "name": "Live Eternity",
+   "url": "https://live-eternity.eu/",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://live-eternity.eu/#org"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://live-eternity.eu/#video",
+   "name": "Our World Has Changed",
+   "description": "A short video about finding peace and rest in God, who never changes. Available in 61 languages.",
+   "thumbnailUrl": "https://i.ytimg.com/vi/QKbyqaNDPBg/maxresdefault.jpg",
+   "uploadDate": "2020-05-03T09:13:26-07:00",
+   "duration": "PT2M21S",
+   "inLanguage": "en",
+   "embedUrl": "https://www.youtube.com/embed/QKbyqaNDPBg",
+   "publisher": {
+    "@id": "https://live-eternity.eu/#org"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://live-eternity.eu/#faq",
+   "isPartOf": {
+    "@id": "https://live-eternity.eu/#site"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Who are we?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We are people from all around Europe who love God. We come from diverse backgrounds, but are united in the desire to reach out to you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What do we believe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Just to be clear, Jesus is God. In an age of fake news, hypocrisy and FOMO, we all long for authenticity, sincerity and community. We have found this in Jesus, the only truly authentic person who has ever lived, and we want to share the good news with you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why “Live Eternity”?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "“He has made everything beautiful in its time. He also has planted eternity in men’s hearts and minds [a divinely implanted sense of a purpose working through the ages which nothing under the sun but God alone can satisfy], yet so that men cannot find out what God has done from the beginning to the end.” Ecclesiastes 3:11, Amplified Bible, Classic Edition"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why are we reaching out?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At the end of his gospel, Mark relates to us the Lord’s charge: “And He said to them, Go into all the world and proclaim the gospel to all the creation.” This is what we intend to do."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which languages is the video in?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "“Our World Has Changed” is about two and a half minutes long and free to watch in 61 languages: Afrikaans, Amharic, Arabic, Armenian, Azerbaijani, Brazilian Portuguese, Bulgarian, Burmese, Cantonese, Cebuano, Croatian, Czech, Danish, Dutch, English, Estonian, Farsi, Finnish, French, Georgian, German, Greek, Hebrew, Hindi, Hungarian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Maltese, Nepali, Norwegian, Oromo, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Setswana, Simplified Chinese, Sinhala, Slovak, Slovenian, Spanish, Swedish, Swiss German, Tagalog, Tamil, Telugu, Tigrinya, Traditional Chinese, Tsonga, Turkish, Ukrainian, Urdu, Welsh, Xhosa and Zulu."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<main>
+  <section class="hero rings">
+    <h1>Live<br>Eternity</h1>
+    <p><q>He also has planted eternity in men’s hearts and minds</q> <cite>Ecclesiastes 3:11</cite></p>
+  </section>
 
+  <section class="steps">
+    <h2>Take these 3 steps</h2>
+    <ol>
+      <li><a href="#step-1"><b>1</b><span>Watch the video</span></a></li>
+      <li><a href="#step-2"><b>2</b><span>Pray out loud</span></a></li>
+      <li><a href="#step-3"><b>3</b><span>Reach out to us</span></a></li>
+    </ol>
+  </section>
 
-            <section class="ftco-section px-0">
-                <div class="container-fluid px-0 border">
-                    <div class="row justify-content-end">
-                        <div class="col-md-10">
-                            <div id="home" class="video-hero js-fullheight" style="height: 700px; background-image: url(images/man-walking-mountain.jpg); background-size:cover; background-position: center center;">
-                                <!-- <a class="player" data-property="{videoURL:'https://www.youtube.com/watch?v=sQjdUgf23G8',containment:'#home', showControls:false, autoPlay:true, loop:true, mute:true, startAt:0, opacity:1, quality:'default'}"></a> -->
-                                <div class="container">
-                                    <div class="row js-fullheight justify-content-center d-flex align-items-start">
-                                        <div class="col-md-10">
-                                            <div class="text">
-                                                <h1>The <span><a href="#" onclick="return false;">Steps </a></span></h1>
-                                                <div class="row">
-                                                    <div class="col-md-1 col-sm-1">
-                                                        <h1><a href="#step-1">1</a></h1>
-                                                    </div>
-                                                    <div class="col-md-8 col-sm-8" style="padding-left:50px; margin-top: auto; margin-bottom: auto;">
-                                                        <h3>Watch Video (in your native language)</h3>
-                                                    </div>
+  <section id="step-1">
+    <div class="step"><b aria-hidden="true">1</b><h2><small>Step 1</small> Watch the video</h2></div>
+    <p class="lead">It takes less than three minutes. Choose the language you know best.</p>
+    <div class="player" id="player">
+      <a class="poster rings" href="https://www.youtube.com/watch?v=QKbyqaNDPBg" aria-label="Play video: Our world has changed (English)">
+        <strong lang="en" dir="auto">Our world has changed</strong>
+        <svg viewBox="0 0 48 54" aria-hidden="true"><path d="M5 5v44l38-22z" fill="#0b2f36" stroke="#0b2f36" stroke-width="8" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <!-- To add a language, copy one line below and change the YouTube link, the lang code and the three texts. -->
+    <ul class="langs" id="langs">
+        <li><a href="https://www.youtube.com/watch?v=QKbyqaNDPBg" lang="en"><span class="name" dir="auto">English</span><span class="en" lang="en">English</span><span class="title" dir="auto">Our world has changed</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=hd7E7Xb9HLk" lang="de"><span class="name" dir="auto">Deutsch</span><span class="en" lang="en">German</span><span class="title" dir="auto">Unsere Welt hat sich verändert</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=Qp5LC1-T5EM" lang="fr"><span class="name" dir="auto">Français</span><span class="en" lang="en">French</span><span class="title" dir="auto">Notre monde a changé</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=JxXcK7rjRm8" lang="es"><span class="name" dir="auto">Español</span><span class="en" lang="en">Spanish</span><span class="title" dir="auto">Nuestro mundo ha cambiado</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=mU-pQyHKxPc" lang="it"><span class="name" dir="auto">Italiano</span><span class="en" lang="en">Italian</span><span class="title" dir="auto">Il nostro mondo è cambiato</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=NHQ_k95uCwM" lang="pt-BR"><span class="name" dir="auto">Português (Brasil)</span><span class="en" lang="en">Brazilian Portuguese</span><span class="title" dir="auto">O nosso mundo mudou</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=T8rMxuSaRrQ" lang="pl"><span class="name" dir="auto">Polski</span><span class="en" lang="en">Polish</span><span class="title" dir="auto">Nasz świat się zmienił</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=0dwT6wuOtMM" lang="ru"><span class="name" dir="auto">Русский</span><span class="en" lang="en">Russian</span><span class="title" dir="auto">Наш мир изменился</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=3f2BeQ0pKxE" lang="ar"><span class="name" dir="auto">العربية</span><span class="en" lang="en">Arabic</span><span class="title" dir="auto">عالمنا اتغير</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=wpmrPsEFV9o" lang="el"><span class="name" dir="auto">Ελληνικά</span><span class="en" lang="en">Greek</span><span class="title" dir="auto">Ο κόσμος μας έχει αλλάξει</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=Mu9UOiad7Ko" lang="cs"><span class="name" dir="auto">Čeština</span><span class="en" lang="en">Czech</span><span class="title" dir="auto">Náš svět se změnil</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=C9mkrZ1s4TY" lang="hu"><span class="name" dir="auto">Magyar</span><span class="en" lang="en">Hungarian</span><span class="title" dir="auto">A világunk megváltozott</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=1eaHKQy1woQ" lang="sk"><span class="name" dir="auto">Slovenčina</span><span class="en" lang="en">Slovak</span><span class="title" dir="auto">Náš svet sa zmenil</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=oBB5vhu4E5I" lang="hr"><span class="name" dir="auto">Hrvatski</span><span class="en" lang="en">Croatian</span><span class="title" dir="auto">Naš svijet se promijenio</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=xDK-ikepEC8" lang="sr"><span class="name" dir="auto">Srpski</span><span class="en" lang="en">Serbian</span><span class="title" dir="auto">Naš svet se promenio</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=dRwnuP0qEbg" lang="bg"><span class="name" dir="auto">Български</span><span class="en" lang="en">Bulgarian</span><span class="title" dir="auto">Светът ни се промени</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=A-9lBxLOIxc" lang="gsw"><span class="name" dir="auto">Schwiizerdütsch</span><span class="en" lang="en">Swiss German</span><span class="title" dir="auto">Unsere Welt hat sich verändert</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=5_NUxZB10Gg" lang="af"><span class="name" dir="auto">Afrikaans</span><span class="en" lang="en">Afrikaans</span><span class="title" dir="auto">Ons wêreld het verander</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=4XuhuiMgJmY" lang="am"><span class="name" dir="auto">አማርኛ</span><span class="en" lang="en">Amharic</span><span class="title" dir="auto">ዓለማችን ተቀይራለች</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=GCCL0gtatbc" lang="hy"><span class="name" dir="auto">Հայերեն</span><span class="en" lang="en">Armenian</span><span class="title" dir="auto">Մեր աշխարհը փոխվել է</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=MBxGz63O_NA" lang="az"><span class="name" dir="auto">Azərbaycanca</span><span class="en" lang="en">Azerbaijani</span><span class="title" dir="auto">Dünyamız dəyişdi</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=zdCY_poeiDE" lang="my"><span class="name" dir="auto">မြန်မာ</span><span class="en" lang="en">Burmese</span><span class="title" dir="auto">ကျွန်မတို့၏လောကကြီးပြောင်းလဲသွားပြီ</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=QA9DHzFJc48" lang="yue"><span class="name" dir="auto">粵語</span><span class="en" lang="en">Cantonese</span><span class="title" dir="auto">我哋嘅世界變了</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=edkwULNF_dQ" lang="ceb"><span class="name" dir="auto">Cebuano</span><span class="en" lang="en">Cebuano</span><span class="title" dir="auto">Nausab na ang atong kalibotan</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=ipU0XW4QBRY" lang="zh-Hans"><span class="name" dir="auto">简体中文</span><span class="en" lang="en">Chinese, Simplified</span><span class="title" dir="auto">我们的世界变了</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=EOKz5JijEgo" lang="zh-Hant"><span class="name" dir="auto">繁體中文</span><span class="en" lang="en">Chinese, Traditional</span><span class="title" dir="auto">我們的世界變了</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=o7pPeeqvA3M" lang="da"><span class="name" dir="auto">Dansk</span><span class="en" lang="en">Danish</span><span class="title" dir="auto">Verden har ændret sig</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=FGz9Iqre6k8" lang="nl"><span class="name" dir="auto">Nederlands</span><span class="en" lang="en">Dutch</span><span class="title" dir="auto">Onze wereld is veranderd</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=BIgpnQmGeEQ" lang="et"><span class="name" dir="auto">Eesti</span><span class="en" lang="en">Estonian</span><span class="title" dir="auto">Meie maailm on muutunud</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=iJiU8g1jzzE" lang="fa"><span class="name" dir="auto">فارسی</span><span class="en" lang="en">Farsi</span><span class="title" dir="auto">دنیای ما تغییر کرده است</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=0ioDaGTHiqg" lang="fi"><span class="name" dir="auto">Suomi</span><span class="en" lang="en">Finnish</span><span class="title" dir="auto">Maailmamme on muuttunut</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=mY8XCti52pM" lang="ka"><span class="name" dir="auto">ქართული</span><span class="en" lang="en">Georgian</span><span class="title" dir="auto">ჩვენი სამყარო შეიცვალა</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=i3nAySXLd3c" lang="he"><span class="name" dir="auto">עברית</span><span class="en" lang="en">Hebrew</span><span class="title" dir="auto">העולם שלנו השתנה</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=vF6uaOR3mbk" lang="hi"><span class="name" dir="auto">हिन्दी</span><span class="en" lang="en">Hindi</span><span class="title" dir="auto">हमारी दुनिया बदल गई है</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=WTl7iDH9uuE" lang="ja"><span class="name" dir="auto">日本語</span><span class="en" lang="en">Japanese</span><span class="title" dir="auto">私たちの世界は変わった</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=6uLAbuApJxo" lang="ko"><span class="name" dir="auto">한국어</span><span class="en" lang="en">Korean</span><span class="title" dir="auto">세상이 바뀌고 있습니다</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=nUfsBpHHjIo" lang="lv"><span class="name" dir="auto">Latviešu</span><span class="en" lang="en">Latvian</span><span class="title" dir="auto">Mūsu pasaule ir mainījusies</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=oXBD3SU2cE4" lang="lt"><span class="name" dir="auto">Lietuvių</span><span class="en" lang="en">Lithuanian</span><span class="title" dir="auto">Mūsų pasaulis pasikeitė</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=65-_CFq9wtM" lang="ms"><span class="name" dir="auto">Bahasa Melayu</span><span class="en" lang="en">Malay</span><span class="title" dir="auto">Dunia kita telah berubah</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=WmdhIaxi6pQ" lang="mt"><span class="name" dir="auto">Malti</span><span class="en" lang="en">Maltese</span><span class="title" dir="auto">Id-dinja tagħna nbidlet</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=OBXoaLunVj8" lang="ne"><span class="name" dir="auto">नेपाली</span><span class="en" lang="en">Nepali</span><span class="title" dir="auto">हाम्रो संसार परिवर्तित भइसकेको छ</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=bVxSSSBOMWk" lang="no"><span class="name" dir="auto">Norsk</span><span class="en" lang="en">Norwegian</span><span class="title" dir="auto">Vår verden har endret seg</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=OLg85so8kh8" lang="om"><span class="name" dir="auto">Afaan Oromoo</span><span class="en" lang="en">Oromo</span><span class="title" dir="auto">Addunyaan keenya geeddaramteetti</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=a03YohxI_2Q" lang="pt-PT"><span class="name" dir="auto">Português</span><span class="en" lang="en">Portuguese</span><span class="title" dir="auto">O nosso mundo mudou</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=ENpeE1K4a9s" lang="pa"><span class="name" dir="auto">ਪੰਜਾਬੀ</span><span class="en" lang="en">Punjabi</span><span class="title" dir="auto">ਸਾਡੀ ਦੁਨੀਆ ਬਦਲ ਗਈ ਹੈ</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=emOSjpf2Gx0" lang="ro"><span class="name" dir="auto">Română</span><span class="en" lang="en">Romanian</span><span class="title" dir="auto">Lumea noastră s-a schimbat</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=afclZBykSDM" lang="tn"><span class="name" dir="auto">Setswana</span><span class="en" lang="en">Setswana</span><span class="title" dir="auto">Lefatshe la rona le fetogile</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=nf-TgW_JjgU" lang="si"><span class="name" dir="auto">සිංහල</span><span class="en" lang="en">Sinhala</span><span class="title" dir="auto">අපේ ලෝකය වෙනස්වෙලා</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=vglUh3t_eD0" lang="sl"><span class="name" dir="auto">Slovenščina</span><span class="en" lang="en">Slovenian</span><span class="title" dir="auto">Naš svet se je spremenil</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=TwldWaszlWg" lang="sv"><span class="name" dir="auto">Svenska</span><span class="en" lang="en">Swedish</span><span class="title" dir="auto">Vår värld har förändrats</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=7fNZa67pcX0" lang="tl"><span class="name" dir="auto">Tagalog</span><span class="en" lang="en">Tagalog</span><span class="title" dir="auto">Nagbago na ang ating mundo</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=sWUwuyVgldQ" lang="ta"><span class="name" dir="auto">தமிழ்</span><span class="en" lang="en">Tamil</span><span class="title" dir="auto">நம் உலகம் மாறிவிட்டது</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=kdhEt_5s_PU" lang="te"><span class="name" dir="auto">తెలుగు</span><span class="en" lang="en">Telugu</span><span class="title" dir="auto">మన ప్రపంచం మారిపోయింది</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=6mledb_v-94" lang="ti"><span class="name" dir="auto">ትግርኛ</span><span class="en" lang="en">Tigrinya</span><span class="title" dir="auto">ዓለምና ተቐይራ እያ</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=iKP1i8mBPB8" lang="ts"><span class="name" dir="auto">Xitsonga</span><span class="en" lang="en">Tsonga</span><span class="title" dir="auto">Misava ya hina icincile</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=OB0X9NWh3aQ" lang="tr"><span class="name" dir="auto">Türkçe</span><span class="en" lang="en">Turkish</span><span class="title" dir="auto">Dünyamız değişti</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=dRXgOjE9Jas" lang="uk"><span class="name" dir="auto">Українська</span><span class="en" lang="en">Ukrainian</span><span class="title" dir="auto">Наш світ змінився</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=CQrU68zdAMQ" lang="ur"><span class="name" dir="auto">اردو</span><span class="en" lang="en">Urdu</span><span class="title" dir="auto">ہماری دنیا بدل گئی ہے</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=6JeIFCQtlZo" lang="cy"><span class="name" dir="auto">Cymraeg</span><span class="en" lang="en">Welsh</span><span class="title" dir="auto">Mae ein byd wedi newid</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=Y7IFfp_VpRk" lang="xh"><span class="name" dir="auto">isiXhosa</span><span class="en" lang="en">Xhosa</span><span class="title" dir="auto">Ilizwe lethu</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=yfZzJrOU1q4" lang="zu"><span class="name" dir="auto">isiZulu</span><span class="en" lang="en">Zulu</span><span class="title" dir="auto">Umhlaba wethu sowushintshile</span></a></li>
+    </ul>
+    <button class="more" id="more" type="button" hidden>Show all 61 languages</button>
+    <a class="next" href="#step-2"><span>Next, step 2: Pray out loud</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></a>
+  </section>
+  <script>
+  (function () {
+    var list = document.getElementById('langs'), player = document.getElementById('player'),
+        more = document.getElementById('more'), poster = player.querySelector('.poster'),
+        links = [].slice.call(list.querySelectorAll('a'));
 
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-1 col-sm-1">
-                                                        <h1><a href="#step-2">2</a></h1>
-                                                    </div>
+    // Which videos suit a browser language, best first
+    var also = {
+      'de-ch': ['gsw', 'de'], 'de-li': ['gsw', 'de'], gsw: ['gsw', 'de'],
+      pt: ['pt-br', 'pt-pt'], 'pt-br': ['pt-br', 'pt-pt'], 'pt-*': ['pt-pt', 'pt-br'],
+      'zh-hk': ['yue', 'zh-hant'], 'zh-mo': ['yue', 'zh-hant'], 'zh-hant-hk': ['yue', 'zh-hant'], 'zh-hant-mo': ['yue', 'zh-hant'],
+      'zh-tw': ['zh-hant', 'zh-hans'], 'zh-hant-*': ['zh-hant', 'zh-hans'], 'zh-hant': ['zh-hant', 'zh-hans'],
+      zh: ['zh-hans', 'zh-hant'], 'zh-*': ['zh-hans', 'zh-hant'], yue: ['yue', 'zh-hant'],
+      nb: ['no'], nn: ['no'], fil: ['tl'], iw: ['he'], bs: ['hr', 'sr'], sh: ['sr', 'hr'], cnr: ['sr']
+    };
+    function matches(tag) {
+      tag = tag.toLowerCase().replace(/_/g, '-');
+      var parts = tag.split('-'), base = parts[0];
+      return also[tag] || (parts.length > 2 && also[parts[0] + '-' + parts[1] + '-*']) ||
+        (parts.length > 1 && also[base + '-*']) || also[base] || [base];
+    }
 
-                                                    <div class="col-md-8 col-sm-8" style="padding-left:50px; margin-top: auto; margin-bottom: auto;">
-                                                        <h3><a href="#" style="color: black;">Pray Out Loud</a></h3>
-                                                    </div>
+    // A link such as live-eternity.eu/?lang=fr overrides the browser language
+    var chosen = new URLSearchParams(location.search).get('lang'),
+        wanted = (chosen ? [chosen] : []).concat(navigator.languages || [navigator.language || 'en'], 'en'),
+        order = [];
+    wanted.forEach(function (tag) {
+      matches(tag).forEach(function (code) {
+        links.forEach(function (a) {
+          if (a.lang.toLowerCase() === code && order.indexOf(a) < 0) order.push(a);
+        });
+      });
+    });
+    order.slice().reverse().forEach(function (a) { list.prepend(a.parentNode); });
 
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-1 col-sm-1">
-                                                        <h1><a href="#step-3">3</a></h1>
-                                                    </div>
+    function mark(a) {
+      links.forEach(function (l) { l.removeAttribute('aria-current'); });
+      a.setAttribute('aria-current', 'true');
+    }
+    function play(a) {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + new URL(a.href).searchParams.get('v') + '?autoplay=1&rel=0&playsinline=1';
+      f.title = a.querySelector('.title').textContent;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.replaceChildren(f);
+      mark(a);
+    }
+    function plain(e) { return !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey); }
 
-                                                    <div class="col-md-8 col-sm-8" style="padding-left:50px; margin-top: auto; margin-bottom: auto;">
-                                                        <h3>Reach Out to Us</h3>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+    var first = order[0], title = poster.querySelector('strong');
+    title.lang = first.lang;
+    title.textContent = first.querySelector('.title').textContent;
+    poster.href = first.href;
+    poster.setAttribute('aria-label', 'Play video: ' + title.textContent + ' (' + first.querySelector('.en').textContent + ')');
+    mark(first);
 
+    poster.addEventListener('click', function (e) { if (plain(e)) { e.preventDefault(); play(first); } });
+    list.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a || !plain(e)) return;
+      e.preventDefault();
+      play(a);
+      player.scrollIntoView({ block: 'nearest' });
+    });
 
+    list.classList.add('short');
+    more.hidden = false;
+    more.addEventListener('click', function () {
+      var next = links.filter(function (a) { return !a.offsetParent; })
+        .sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; })[0];
+      list.classList.remove('short');
+      more.hidden = true;
+      if (next) next.focus({ preventScroll: true });
+    });
+  })();
+  </script>
 
-            <section class="ftco-section px-0" id="step-1">
-                <div class="container-fluid px-0 border">
-                    <div class="row justify-content-end">
-                        <div class="col-md-10">
-                            <div id="home" class="video-hero" style="height: 100%; background-color: rgba(203, 182, 145, 0.5); background-size:cover; background-position: center center;">
-                                <div class="container">
-                                    <div class="row justify-content-center d-flex align-items-start">
-                                        <div class="col-md-12">
-                                            <div class="text">
-                                                <h1>Step 1: <span><a href="#" onclick="return false;">The Video</a></span></h1>
-                                                <div class="row" style="margin-top: 100px;">
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-center">
-                            									<h3>Our World Has Changed</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/QKbyqaNDPBg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                            						<div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-2 text-center">
-                            									<h3><br> عالمنا اتغير</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/3f2BeQ0pKxE" frameborder="0" allow="accelerometer; autoplay="1"; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
+  <section id="step-2">
+    <div class="step"><b aria-hidden="true">2</b><h2><small>Step 2</small> Pray out loud</h2></div>
+    <blockquote>
+      <p>Lord, I open my heart to You. I receive You as my peace and rest. Thank You that You are unchanging. I want to put my trust in You. Come into me and fill me with Yourself.</p>
+      <p>Amen</p>
+    </blockquote>
+    <a class="next" href="#step-3"><span>Next, step 3: Reach out to us</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></a>
+  </section>
 
-                            						<div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-2 text-center">
-                            									<h3>НАШ МИР ИЗМЕНИЛСЯ</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/0dwT6wuOtMM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-2 text-center">
-                            									<h3>NUESTRO MUNDO HA CAMBIADO</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/JxXcK7rjRm8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-2 text-center">
-                            									<h3>UNSERE WELT HAT SICH VERÄNDERT</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/hd7E7Xb9HLk" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-2 text-center">
-                            									<h3>UNSERE WELT HAT SICH VERÄNDERT (Swiss)</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/A-9lBxLOIxc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-center">
-                            									<h3>IL NOSTRO MONDO È CAMBIATO</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/mU-pQyHKxPc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-center">
-                            									<h3><br>NÁŠ SVET SA ZMENIL</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/1eaHKQy1woQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-center">
-                            									<h3><br>NAŠ SVET SE PROMENIO</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/xDK-ikepEC8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-center">
-                            									<h3><br>NASZ ŚWIAT SIĘ ZMIENIŁ</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/T8rMxuSaRrQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-center">
-                            									<h3>A VILÁGUNK MEGVÁLTOZOTT</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/C9mkrZ1s4TY" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-center">
-                            									<h3><br>NÁŠ SVĚT SE ZMĚNIL</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/Mu9UOiad7Ko" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-center">
-                            									<h3>NAŠ SVIJET SE PROMIJENIO</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/oBB5vhu4E5I" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-center">
-                            									<h3>НАШИЯТ СВЯТ СЕ ПРОМЕНИ</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/dRwnuP0qEbg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-center">
-                            									<h3>O NOSSO MUNDO MUDOU</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/NHQ_k95uCwM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-center">
-                            									<h3>Ο ΚΟΣΜΟΣ ΜΑΣ ΕΧΕΙ ΑΛΛΑΞΕΙ</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/wpmrPsEFV9o" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                                                    <div class="col-md-4 col-sm-12 project ftco-animate">
-                            							<div class="img" style="margin-bottom: 200px;">
-                            								<div class="text text-center">
-                            									<h3>NOTRE MONDE A CHANGE</h3>
-                                                                <iframe width="100%" height="300" src="https://www.youtube.com/embed/l2RmBnioWcI" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            								</div>
-                            							</div>
-                            						</div>
-                            					</div>
+  <section id="step-3">
+    <div class="step"><b aria-hidden="true">3</b><h2><small>Step 3</small> Reach out to us</h2></div>
+    <p class="lead">Did you pray? Do you have a question? Write to us in your own language.</p>
+    <a class="mail" href="mailto:info.liveeternity@gmail.com?subject=Live%20Eternity"><strong>Email us</strong><span>info.liveeternity@gmail.com</span></a>
+  </section>
 
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-        <section class="ftco-section px-0" id="step-2">
-            <div class="container-fluid px-0 border">
-                <div class="row justify-content-end">
-                    <div class="col-md-10">
-                        <div id="home" class="video-hero js-fullheight" style="height: 700px; background-image: url(images/step-2.jpg); background-size:cover; background-position: center center;">
-                            <a class="player" data-property="{videoURL:'https://www.youtube.com/watch?v=sQjdUgf23G8',containment:'#home', showControls:false, autoPlay:true, loop:true, mute:true, startAt:0, opacity:1, quality:'default'}"></a>
-                            <div class="container">
-                                <div class="row js-fullheight justify-content-center d-flex align-items-start">
-                                    <div class="col-md-10">
-                                        <div class="text">
-                                            <h1>Step 2: <span><a href="">The Prayer</a></span></h1>
-                                            <h2 style="color: white;">Lord I open my heart to You, I recieve You as my peace and rest. Thank You that You are unchanging. I want to put my trust in You. Come into me and fill me with Yourself. <br>Amen.</h2>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <section class="ftco-section px-0" id="step-3">
-            <div class="container-fluid px-0 border">
-                <div class="row justify-content-end">
-                    <div class="col-md-10">
-                        <div id="home" class="video-hero js-fullheight" style="height: 700px; background-image: url(images/step-3.jpg); background-size:cover; background-position: center center;">
-                            <a class="player" data-property="{videoURL:'https://www.youtube.com/watch?v=sQjdUgf23G8',containment:'#home', showControls:false, autoPlay:true, loop:true, mute:true, startAt:0, opacity:1, quality:'default'}"></a>
-                            <div class="container">
-                                <div class="row js-fullheight justify-content-center d-flex align-items-start">
-                                    <div class="col-md-10">
-                                        <div class="text">
-                                            <h1>Step 3: <span><a href="">Reach Out</a></span></h1>
-                                            <!-- <h5>“All men seek happiness. This is without exception. Whatever different means they employ, they all tend to this end...And yet after such a great number of years, no one without faith has reached the point to which all continually look. All complain, princes and subjects, noblemen and commoners, old and young, strong and weak, learned and ignorant, healthy and sick, of all countries, all times, all ages, and all conditions...What is it then that this desire and this inability proclaim to us, but that there was once in man a true happiness of which there now remain to him only the mark and empty trace, which he in vain tries to fill from all his surroundings, seeking from things absent the help he does not obtain in things present? But these are all inadequate, because the infinite abyss can only be filled by an infinite and immutable object, that is to say, only by God Himself.” - Pascal's Pensées</h5> -->
-                                            <div class="row block-12 justify-content-end">
-                                	        	<div class="col-md-12">
-                                	        		<div class="row">
-                                			          <div class="col-md-12 d-flex">
-                                			            <form action="#" class="bg-white p-5 contact-form">
-                                			              <div class="form-group">
-                                			                <input type="text" class="form-control" placeholder="Your Name">
-                                			              </div>
-                                			              <div class="form-group">
-                                			                <input type="text" class="form-control" placeholder="Your Email">
-                                			              </div>
-                                			              <div class="form-group">
-                                			                <input type="submit" value="Send Message" class="btn btn-primary py-3 px-5">
-                                			              </div>
-                                			            </form>
-                                			          </div>
-                                					</div>
-                                			      </div>
-                                	        </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-
-
-
-	    <footer class="ftco-footer ftco-bg-dark ftco-section">
-	      <div class="container px-md-5">
-	        <div class="row mb-5">
-	          <div class="col-md">
-	            <div class="ftco-footer-widget mb-4">
-	            	<h2 class="ftco-heading-2">Have a Questions?</h2>
-	            	<div class="block-23 mb-3">
-		              <ul>
-		                <li><a href="#"><span class="icon icon-envelope"></span><span class="text">info.liveeternity@gmail.com</span></a></li>
-		              </ul>
-		            </div>
-	            </div>
-	          </div>
-	        </div>
-	        <div class="row">
-	          <div class="col-md-12">
-	            <p>Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved</p>
-	          </div>
-	        </div>
-	      </div>
-	    </footer>
-		</div>
-	</div>
-
-  <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
-
-
-  <script src="js/jquery.min.js"></script>
-  <script src="js/jquery-migrate-3.0.1.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/jquery.easing.1.3.js"></script>
-  <script src="js/jquery.waypoints.min.js"></script>
-  <script src="js/jquery.stellar.min.js"></script>
-  <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.magnific-popup.min.js"></script>
-  <script src="js/aos.js"></script>
-  <script src="js/jquery.animateNumber.min.js"></script>
-  <script src="js/jquery.mb.YTPlayer.min.js"></script>
-  <script src="js/scrollax.min.js"></script>
-  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
-  <script src="js/google-map.js"></script>
-  <script src="js/main.js"></script>
-
-  </body>
+  <section id="about">
+    <h2>About us</h2>
+    <div class="faq">
+      <div>
+        <h3>Who are we?</h3>
+        <p>We are people from all around Europe who love God. We come from diverse backgrounds, but are united in the desire to reach out to you.</p>
+      </div>
+      <div>
+        <h3>What do we believe?</h3>
+        <p>Just to be clear, Jesus is God. In an age of fake news, hypocrisy and FOMO, we all long for authenticity, sincerity and community. We have found this in Jesus, the only truly authentic person who has ever lived, and we want to share the good news with you.</p>
+      </div>
+      <div>
+        <h3>Why “Live Eternity”?</h3>
+        <p>“He has made everything beautiful in its time. He also has planted eternity in men’s hearts and minds [a divinely implanted sense of a purpose working through the ages which nothing under the sun but God alone can satisfy], yet so that men cannot find out what God has done from the beginning to the end.” Ecclesiastes 3:11, Amplified Bible, Classic Edition</p>
+      </div>
+      <div>
+        <h3>Why are we reaching out?</h3>
+        <p>At the end of his gospel, Mark relates to us the Lord’s charge: “And He said to them, Go into all the world and proclaim the gospel to all the creation.” This is what we intend to do.</p>
+      </div>
+      <div>
+        <h3>Which languages is the video in?</h3>
+        <p>“Our World Has Changed” is about two and a half minutes long and free to watch in 61 languages: Afrikaans, Amharic, Arabic, Armenian, Azerbaijani, Brazilian Portuguese, Bulgarian, Burmese, Cantonese, Cebuano, Croatian, Czech, Danish, Dutch, English, Estonian, Farsi, Finnish, French, Georgian, German, Greek, Hebrew, Hindi, Hungarian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Maltese, Nepali, Norwegian, Oromo, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Setswana, Simplified Chinese, Sinhala, Slovak, Slovenian, Spanish, Swedish, Swiss German, Tagalog, Tamil, Telugu, Tigrinya, Traditional Chinese, Tsonga, Turkish, Ukrainian, Urdu, Welsh, Xhosa and Zulu.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Live Eternity</p>
+</footer>
+</body>
 </html>
