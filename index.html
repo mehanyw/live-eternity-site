@@ -67,6 +67,9 @@
   #step-1 .step b,#step-1 .step small{color:var(--sun)}
   .next{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:clamp(2.5rem,5vw,4rem);padding:1.25rem 1.5rem;border-radius:1rem;text-decoration:none;font-size:clamp(1.25rem,2.6vw,2rem);font-weight:700;line-height:1.2;letter-spacing:-.02em;background:var(--ink);color:#fff}
   #step-1 .next{background:var(--sun);color:var(--ink)}
+  .skip{flex:none;display:grid;place-items:center;margin-left:auto;width:clamp(3.25rem,8vw,6rem);aspect-ratio:1;border-radius:50%;background:var(--sun);color:var(--ink);transition:background .2s}
+  .skip:hover{background:#ffe28a}
+  .skip svg{width:50%}
   .next svg{flex:none;width:1.25em;height:1.25em}
 
   #step-1{background:var(--ground);color:#fff;padding-block:clamp(3.5rem,8vw,7rem)}
@@ -226,7 +229,7 @@
   </section>
 
   <section id="step-1">
-    <div class="step"><b aria-hidden="true">1</b><h2><small>Step 1</small> Watch the video</h2></div>
+    <div class="step"><b aria-hidden="true">1</b><h2><small>Step 1</small> Watch the video</h2><a class="skip" href="#step-2" aria-label="Next, step 2: Pray out loud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></div>
     <p class="lead">It takes less than three minutes. Choose the language you know best.</p>
     <div class="player" id="player">
       <a class="poster" href="https://www.youtube.com/watch?v=QKbyqaNDPBg" aria-label="Play video: Our world has changed (English)">
